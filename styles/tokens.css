@@ -1,0 +1,36 @@
+:root {
+  /* Brand Palette */
+  --mm-deep-green: #064E3B;
+  --mm-deep-green-dark: #04382A;
+  --mm-teal: #087F69;
+  --mm-teal-light: #109B80;
+  --mm-mint: #B8E7D4;
+  --mm-mint-soft: #E8F8F1;
+  --mm-amber: #F5B544;
+  --mm-amber-soft: #FEF3D9;
+  --mm-warm-white: #F7F8F4;
+  --mm-surface: #FFFFFF;
+
+  /* Neutrals */
+  --mm-ink: #0F241D;
+  --mm-ink-muted: #466057;
+  --mm-border: rgba(6, 78, 59, 0.12);
+
+  /* Typography */
+  --font-heading: 'Poppins', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-body: 'Nunito Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+
+  /* Radii & Shadows */
+  --radius-sm: 12px;
+  --radius-md: 20px;
+  --radius-lg: 28px;
+  --radius-pill: 999px;
+
+  --shadow-soft: 0 12px 32px rgba(6, 78, 59, 0.08);
+  --shadow-card: 0 16px 40px rgba(6, 78, 59, 0.10);
+  --shadow-phone: 0 24px 56px rgba(4, 56, 42, 0.22);
+
+  /* Slide Canvas Reference Dimensions (16:9) */
+  --slide-width: 1280px;
+  --slide-height: 720px;
+}

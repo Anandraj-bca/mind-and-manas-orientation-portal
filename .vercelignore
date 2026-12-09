@@ -1,0 +1,17 @@
+.vercel
+.env*
+node_modules
+exports
+*.pptx
+*.bat
+server.py
+package.json
+package-lock.json
+README.md
+scripts/export-pptx.js
+assets/fonts/ttf
+assets/mascot-original.png
+assets/logos
+assets/qr
+assets/scenes
+assets/screens

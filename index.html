@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mind &amp; Manas – Orientation Portal (Students, Educators, Parents &amp; Coordinators)</title>
+  <link rel="stylesheet" href="styles/fonts.css?v=20261203g" />
+  <link rel="stylesheet" href="styles/tokens.css?v=20261203g" />
+  <link rel="stylesheet" href="styles/deck.css?v=20261203g" />
+  <link rel="stylesheet" href="styles/portal.css?v=20261203g" />
+  <link rel="stylesheet" href="styles/print.css?v=20261203g" media="print" />
+</head>
+<body>
+  <!-- Portal Hub (Role Selector) -->
+  <section class="portal-home" id="portalHome" aria-label="Mind & Manas Role Selector Portal">
+    <header class="portal-topbar">
+      <div class="logos-pill" aria-label="Mind & Manas, Narcotics Control Bureau, CBSE, and Vimi Magic Official Logos">
+        <img src="assets/web/logos/logo-mind-manas.webp" alt="Mind & Manas Logo" />
+        <span class="logo-sep" aria-hidden="true"></span>
+        <img src="assets/web/logos/logo-ncb.webp" alt="Narcotics Control Bureau Logo" />
+        <span class="logo-sep" aria-hidden="true"></span>
+        <img src="assets/web/logos/logo-cbse.webp" alt="CBSE Logo" />
+        <span class="logo-sep" aria-hidden="true"></span>
+        <img src="assets/web/logos/logo-vimimagic.webp" alt="Vimi Magic Logo" class="logo-vimimagic" />
+      </div>
+      <div class="initiative-pill" style="padding: 10px 22px; font-size: 16px; font-weight: 800;">
+        <span class="dot"></span>
+        <span>Presented by Rathinam Group of Institutions, Coimbatore</span>
+      </div>
+    </header>
+
+    <div class="portal-hero">
+      <div>
+        <div class="tagline-badge">THINK BETTER. LIVE BETTER.</div>
+        <h1 class="portal-hero-title">MIND &amp; MANAS ORIENTATION PORTAL</h1>
+        <p class="portal-hero-sub">
+          Choose an audience section below to launch the interactive step-by-step walkthrough for Students, Educators, Parents, or School Coordinators.
+        </p>
+        <div class="portal-hero-meta">
+          Initiative of Narcotics Control Bureau (NCB) &times; CBSE &bull; www.mindandmanas.in
+        </div>
+      </div>
+      <div class="portal-hero-mascot" id="heroMascotBtn" role="button" tabindex="0" aria-label="Interactive Mind & Manas Mascot">
+        <div class="mascot-stage-live">
+          <div class="mascot-live-bubble" id="heroMascotBubble">Hi! Pick a section below to start!</div>
+          <img src="assets/web/mascot-original.webp" alt="Original Mind & Manas Mascot" />
+        </div>
+        <div class="mascot-tap-hint">Tap me!</div>
+      </div>
+    </div>
+
+    <div class="role-cards-grid" id="portalCards"></div>
+  </section>
+
+  <!-- 16:9 Presentation Stage -->
+  <main class="deck-app" id="deckApp" aria-label="Mind & Manas Presentation">
+    <nav class="role-switcher-bar" id="roleSwitcherBar" aria-label="Switch Orientation Role"></nav>
+
+    <div class="stage-wrapper" id="stageWrapper">
+      <div class="slides-stage" id="slidesStage"></div>
+      <div class="deck-progress-track" aria-hidden="true">
+        <div class="deck-progress-fill" id="progressFill"></div>
+      </div>
+    </div>
+
+    <nav class="presenter-hud" id="presenterHud" aria-label="Presentation Controls">
+      <button type="button" class="hud-btn" id="btnPrev" title="Previous Slide (Left Arrow)">&larr; Prev</button>
+      <div class="hud-counter" id="slideCounter" aria-live="polite">01 / 12</div>
+      <button type="button" class="hud-btn hud-btn--accent" id="btnNext" title="Next Slide (Right Arrow)">Next &rarr;</button>
+      <div class="hud-divider"></div>
+      <button type="button" class="hud-btn" id="btnOverview" title="Slide Overview (G)">Grid</button>
+      <button type="button" class="hud-btn" id="btnNotes" title="Speaker Notes (N)">Notes</button>
+      <button type="button" class="hud-btn" id="btnRestart" title="Restart Deck (Home)">Restart</button>
+      <button type="button" class="hud-btn" id="btnFullscreen" title="Fullscreen (F)">Fullscreen</button>
+      <button type="button" class="hud-btn" id="btnPrint" title="Print or Save as PDF">PDF</button>
+    </nav>
+
+    <aside class="notes-drawer" id="notesDrawer" aria-label="Speaker Notes">
+      <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px;">
+        <div style="font-family: var(--font-heading); font-weight: 800; font-size: 13px; color: var(--mm-amber); text-transform: uppercase; letter-spacing: 0.06em;">
+          Volunteer Speaker Guide
+        </div>
+        <div style="display: inline-flex; align-items: center; gap: 6px; background: rgba(255,255,255,0.1); padding: 4px 10px; border-radius: 999px;">
+          <span id="sessionTimerDisplay" style="font-family: var(--font-heading); font-weight: 800; font-size: 13px; color: var(--mm-mint);">00:00</span>
+          <button type="button" id="btnTimerToggle" class="hud-btn" style="height: 24px; padding: 0 8px; font-size: 11px;">Start</button>
+          <button type="button" id="btnTimerReset" class="hud-btn" style="height: 24px; padding: 0 8px; font-size: 11px;">Reset</button>
+        </div>
+      </div>
+      <div id="notesMeta" style="font-family: var(--font-heading); font-weight: 700; font-size: 16px; margin-top: 8px; color: #FFFFFF;"></div>
+      <p id="notesBody" style="margin-top: 10px; font-size: 15px; line-height: 1.5; color: var(--mm-mint);"></p>
+      <div style="margin-top: 14px; padding-top: 10px; border-top: 1px solid rgba(255,255,255,0.14); font-size: 12px; color: rgba(255,255,255,0.72);">
+        Shortcuts: &larr;/&rarr; or swipe &bull; F fullscreen &bull; G grid &bull; N notes &bull; Home restart
+      </div>
+    </aside>
+
+    <section class="overview-modal" id="overviewModal" aria-label="Deck Slides Overview">
+      <div style="display: flex; align-items: center; justify-content: space-between;">
+        <div>
+          <h2 id="overviewTitle" style="font-family: var(--font-heading); font-weight: 800; font-size: 26px; color: #FFFFFF;"></h2>
+          <p id="overviewSubtitle" style="font-size: 14px; color: var(--mm-mint); margin-top: 4px;"></p>
+        </div>
+        <button type="button" class="hud-btn hud-btn--accent" id="btnCloseOverview">Close (Esc)</button>
+      </div>
+      <div class="overview-grid" id="overviewGrid"></div>
+    </section>
+  </main>
+
+  <script src="scripts/components.js?v=20261203g"></script>
+  <script src="slides/slide-01.js?v=20261203g"></script>
+  <script src="slides/slide-02.js?v=20261203g"></script>
+  <script src="slides/slide-03.js?v=20261203g"></script>
+  <script src="slides/slide-04.js?v=20261203g"></script>
+  <script src="slides/slide-05.js?v=20261203g"></script>
+  <script src="slides/slide-06.js?v=20261203g"></script>
+  <script src="slides/slide-07.js?v=20261203g"></script>
+  <script src="slides/slide-08.js?v=20261203g"></script>
+  <script src="slides/slide-09.js?v=20261203g"></script>
+  <script src="slides/slide-10.js?v=20261203g"></script>
+  <script src="slides/slide-11.js?v=20261203g"></script>
+  <script src="slides/slide-12.js?v=20261203g"></script>
+  <script src="scripts/decks/students.js?v=20261203g"></script>
+  <script src="scripts/decks/educators.js?v=20261203g"></script>
+  <script src="scripts/decks/parents.js?v=20261203g"></script>
+  <script src="scripts/decks/coordinators.js?v=20261203g"></script>
+  <script src="scripts/portal.js?v=20261203g"></script>
+</body>
+</html>
