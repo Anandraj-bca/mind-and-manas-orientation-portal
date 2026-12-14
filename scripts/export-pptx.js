@@ -36,20 +36,21 @@ function createDeck(title) {
 }
 
 function addHeaderBar(slide, pptx, { stepNum = '', stepLabel = '', dark = false, hideRightPill = false } = {}) {
-  // 4-logo pill (Mind & Manas, NCB, CBSE, Vimi Magic) using contain sizing so zero distortion
+  // 5-logo pill (Mind & Manas, NCB, CBSE, Vimi Magic, Rathinam RGU NAAC A++) using contain sizing so zero distortion
   slide.addShape(pptx.ShapeType.roundRect, {
     x: 0.52,
     y: 0.25,
-    w: 3.95,
+    w: 6.45,
     h: 0.56,
     fill: { color: COLORS.white },
     line: { color: 'D2E2DA', width: 1 },
     rectRadius: 0.28,
   });
-  slide.addImage({ path: asset('logos', 'logo-mind-manas.png'), x: 0.68, y: 0.31, w: 0.34, h: 0.44, sizing: { type: 'contain', w: 0.34, h: 0.44 } });
-  slide.addImage({ path: asset('logos', 'logo-ncb.png'), x: 1.22, y: 0.31, w: 0.44, h: 0.44, sizing: { type: 'contain', w: 0.44, h: 0.44 } });
-  slide.addImage({ path: asset('logos', 'logo-cbse.png'), x: 1.84, y: 0.31, w: 0.42, h: 0.44, sizing: { type: 'contain', w: 0.42, h: 0.44 } });
-  slide.addImage({ path: asset('logos', 'logo-vimimagic.png'), x: 2.44, y: 0.35, w: 1.85, h: 0.34, sizing: { type: 'contain', w: 1.85, h: 0.34 } });
+  slide.addImage({ path: asset('logos', 'logo-mind-manas.png'), x: 0.66, y: 0.31, w: 0.34, h: 0.44, sizing: { type: 'contain', w: 0.34, h: 0.44 } });
+  slide.addImage({ path: asset('logos', 'logo-ncb.png'), x: 1.14, y: 0.31, w: 0.44, h: 0.44, sizing: { type: 'contain', w: 0.44, h: 0.44 } });
+  slide.addImage({ path: asset('logos', 'logo-cbse.png'), x: 1.72, y: 0.31, w: 0.42, h: 0.44, sizing: { type: 'contain', w: 0.42, h: 0.44 } });
+  slide.addImage({ path: asset('logos', 'logo-vimimagic.png'), x: 2.28, y: 0.36, w: 1.72, h: 0.32, sizing: { type: 'contain', w: 1.72, h: 0.32 } });
+  slide.addImage({ path: asset('logos', 'logo-rathinam.png'), x: 4.16, y: 0.33, w: 2.62, h: 0.388, sizing: { type: 'contain', w: 2.62, h: 0.388 } });
 
   if (!hideRightPill) {
     const pillText = stepNum ? `STEP ${stepNum} • ${stepLabel.toUpperCase()}` : 'NCB × CBSE INITIATIVE';

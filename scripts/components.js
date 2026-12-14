@@ -1,7 +1,7 @@
 window.MIND_MANAS_COMPONENTS = {
   mainLogosPill() {
     return `
-      <div class="logos-pill" aria-label="Mind & Manas, Narcotics Control Bureau, CBSE, and Vimi Magic Official Logos">
+      <div class="logos-pill" aria-label="Mind & Manas, Narcotics Control Bureau, CBSE, Vimi Magic, and Rathinam Global Deemed University Official Logos">
         <img src="assets/web/logos/logo-mind-manas.webp" alt="Mind & Manas Logo" />
         <span class="logo-sep" aria-hidden="true"></span>
         <img src="assets/web/logos/logo-ncb.webp" alt="Narcotics Control Bureau Logo" />
@@ -9,6 +9,8 @@ window.MIND_MANAS_COMPONENTS = {
         <img src="assets/web/logos/logo-cbse.webp" alt="CBSE Logo" />
         <span class="logo-sep" aria-hidden="true"></span>
         <img src="assets/web/logos/logo-vimimagic.webp" alt="Vimi Magic Logo" class="logo-vimimagic" />
+        <span class="logo-sep" aria-hidden="true"></span>
+        <img src="assets/web/logos/logo-rathinam.webp" alt="Rathinam Global Deemed University NAAC A++ Logo" class="logo-rathinam" />
       </div>
     `;
   },
