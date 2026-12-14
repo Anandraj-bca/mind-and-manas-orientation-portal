@@ -9,7 +9,7 @@ window.MIND_MANAS_SLIDES[10] = {
     return `
       <div class="slide" data-slide="11">
         <div class="slide-inner">
-          ${headerBar({ stepLabel: { num: 'EDU', label: 'Educator Onboarding' } })}
+          ${headerBar({ stepLabel: { num: '', label: 'Educator Onboarding' } })}
           <div style="margin-bottom: 12px;">
             <h2 class="slide-title" style="font-size: 36px;">GET STARTED AS AN EDUCATOR IN 5 STEPS</h2>
           </div>

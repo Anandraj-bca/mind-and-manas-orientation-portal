@@ -20,7 +20,7 @@ window.MIND_MANAS_COMPONENTS = {
       <div class="slide-header-bar">
         ${window.MIND_MANAS_COMPONENTS.mainLogosPill()}
         ${stepLabel
-          ? `<div class="step-pill"><span class="step-num">${stepLabel.num}</span><span>${stepLabel.label}</span></div>`
+          ? `<div class="step-pill">${stepLabel.num ? `<span class="step-num">${stepLabel.num}</span>` : ''}<span>${stepLabel.label}</span></div>`
           : `<div class="initiative-pill" ${dark ? 'style="background: rgba(255,255,255,0.12); color: #F7F8F4; border-color: rgba(184,231,212,0.3);"' : ''}><span class="dot"></span><span>NCB &times; CBSE Initiative</span></div>`}
       </div>
     `;

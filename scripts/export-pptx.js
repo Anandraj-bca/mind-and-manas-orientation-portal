@@ -53,14 +53,19 @@ function addHeaderBar(slide, pptx, { stepNum = '', stepLabel = '', dark = false,
   slide.addImage({ path: asset('logos', 'logo-rathinam.png'), x: 4.16, y: 0.33, w: 2.62, h: 0.388, sizing: { type: 'contain', w: 2.62, h: 0.388 } });
 
   if (!hideRightPill) {
-    const pillText = stepNum ? `STEP ${stepNum} • ${stepLabel.toUpperCase()}` : 'NCB × CBSE INITIATIVE';
+    const hasCustomPill = Boolean(stepNum || stepLabel);
+    const pillText = stepNum
+      ? `STEP ${stepNum} • ${stepLabel.toUpperCase()}`
+      : stepLabel
+        ? stepLabel.toUpperCase()
+        : 'NCB × CBSE INITIATIVE';
     slide.addShape(pptx.ShapeType.roundRect, {
       x: 9.25,
       y: 0.33,
       w: 3.55,
       h: 0.4,
-      fill: { color: stepNum ? COLORS.deepGreen : dark ? '115E49' : COLORS.white },
-      line: { color: stepNum ? COLORS.deepGreen : COLORS.mint, width: 1 },
+      fill: { color: hasCustomPill ? COLORS.deepGreen : dark ? '115E49' : COLORS.white },
+      line: { color: hasCustomPill ? COLORS.deepGreen : COLORS.mint, width: 1 },
       rectRadius: 0.2,
     });
     slide.addText(pillText, {
@@ -73,7 +78,7 @@ function addHeaderBar(slide, pptx, { stepNum = '', stepLabel = '', dark = false,
       fontFace: FONT_HEAD,
       fontSize: 10,
       bold: true,
-      color: stepNum ? COLORS.amber : dark ? COLORS.mint : COLORS.deepGreen,
+      color: hasCustomPill ? COLORS.amber : dark ? COLORS.mint : COLORS.deepGreen,
     });
   }
 }
@@ -438,7 +443,7 @@ async function exportEducators() {
   {
     const s = pptx.addSlide();
     s.background = { color: COLORS.deepGreen };
-    addHeaderBar(s, pptx, { stepNum: 'EDU', stepLabel: 'Educator Orientation', dark: true });
+    addHeaderBar(s, pptx, { stepNum: '', stepLabel: 'Educator Orientation', dark: true });
     s.addShape(pptx.ShapeType.roundRect, { x: 0.55, y: 1.2, w: 3.3, h: 0.42, fill: { color: COLORS.amber }, rectRadius: 0.21 });
     s.addText('THINK BETTER. LIVE BETTER.', { x: 0.55, y: 1.2, w: 3.3, h: 0.42, align: 'center', valign: 'middle', fontFace: FONT_HEAD, fontSize: 11.5, bold: true, color: COLORS.deepGreenDark });
     s.addText('MIND & MANAS\nFOR EDUCATORS', { x: 0.55, y: 1.78, w: 6.8, h: 1.5, fontFace: FONT_HEAD, fontSize: 40, bold: true, color: COLORS.white });
@@ -500,7 +505,7 @@ async function exportEducators() {
   {
     const s = pptx.addSlide();
     s.background = { color: COLORS.warmWhite };
-    addHeaderBar(s, pptx, { stepNum: 'APP', stepLabel: 'Educator Chapters' });
+    addHeaderBar(s, pptx, { stepNum: '', stepLabel: 'Educator Chapters' });
     s.addText('START YOUR EDUCATOR CHAPTERS.', { x: 0.55, y: 0.98, w: 12.1, h: 0.58, fontFace: FONT_HEAD, fontSize: 30, bold: true, color: COLORS.deepGreen });
     s.addShape(pptx.ShapeType.roundRect, { x: 0.55, y: 1.75, w: 5.8, h: 5.2, fill: { color: COLORS.deepGreen }, rectRadius: 0.22 });
     addPhoneScreen(s, pptx, asset('screens', 'educator-chapters-hd.png'), 2.42, 2.02, 2.02, 4.5);
@@ -533,7 +538,7 @@ async function exportParents() {
   {
     const s = pptx.addSlide();
     s.background = { color: COLORS.deepGreen };
-    addHeaderBar(s, pptx, { stepNum: 'PAR', stepLabel: 'Parent Orientation', dark: true });
+    addHeaderBar(s, pptx, { stepNum: '', stepLabel: 'Parent Orientation', dark: true });
     s.addShape(pptx.ShapeType.roundRect, { x: 0.55, y: 1.2, w: 4.8, h: 0.42, fill: { color: COLORS.amber }, rectRadius: 0.21 });
     s.addText("BE A PART OF YOUR CHILD'S LEARNING JOURNEY.", { x: 0.55, y: 1.2, w: 4.8, h: 0.42, align: 'center', valign: 'middle', fontFace: FONT_HEAD, fontSize: 10.5, bold: true, color: COLORS.deepGreenDark });
     s.addText('GET STARTED\nAS A PARENT', { x: 0.55, y: 1.78, w: 6.8, h: 1.5, fontFace: FONT_HEAD, fontSize: 42, bold: true, color: COLORS.white });
@@ -632,7 +637,7 @@ async function exportCoordinators() {
   {
     const s = pptx.addSlide();
     s.background = { color: COLORS.deepGreen };
-    addHeaderBar(s, pptx, { stepNum: 'WEB', stepLabel: 'School Coordinator Portal', dark: true });
+    addHeaderBar(s, pptx, { stepNum: '', stepLabel: 'School Coordinator Portal', dark: true });
     s.addShape(pptx.ShapeType.roundRect, { x: 0.55, y: 1.2, w: 3.3, h: 0.42, fill: { color: COLORS.amber }, rectRadius: 0.21 });
     s.addText('THINK BETTER. LIVE BETTER.', { x: 0.55, y: 1.2, w: 3.3, h: 0.42, align: 'center', valign: 'middle', fontFace: FONT_HEAD, fontSize: 11.5, bold: true, color: COLORS.deepGreenDark });
     s.addText('SCHOOL COORDINATOR\nORIENTATION', { x: 0.55, y: 1.78, w: 6.8, h: 1.45, fontFace: FONT_HEAD, fontSize: 38, bold: true, color: COLORS.white });

@@ -9,7 +9,7 @@ window.MIND_MANAS_SLIDES[11] = {
     return `
       <div class="slide" data-slide="12">
         <div class="slide-inner">
-          ${headerBar({ stepLabel: { num: 'PAR', label: 'Parent Orientation' } })}
+          ${headerBar({ stepLabel: { num: '', label: 'Parent Orientation' } })}
           <div style="display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 14px; gap: 16px;">
             <div>
               <h2 class="slide-title">GET STARTED AS A PARENT</h2>

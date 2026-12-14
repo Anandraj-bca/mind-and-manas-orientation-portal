@@ -16,8 +16,8 @@ window.MIND_MANAS_DECKS = window.MIND_MANAS_DECKS || {};
             <div class="slide-inner">
               <div class="slide-header-bar">
                 ${mainLogosPill()}
-                <div class="step-pill" style="background: rgba(255,255,255,0.14); border: 1px solid rgba(184,231,212,0.3);">
-                  <span class="step-num">EDU</span><span>Educator Orientation</span>
+                <div class="step-pill" style="background: rgba(255,255,255,0.14); border: 1px solid rgba(184,231,212,0.3); padding: 8px 18px;">
+                  <span>Educator Orientation</span>
                 </div>
               </div>
 
@@ -298,7 +298,7 @@ window.MIND_MANAS_DECKS = window.MIND_MANAS_DECKS || {};
         return `
           <div class="slide" data-slide="7">
             <div class="slide-inner">
-              ${headerBar({ stepLabel: { num: 'APP', label: 'Educator Chapters' } })}
+              ${headerBar({ stepLabel: { num: '', label: 'Educator Chapters' } })}
               <div style="margin-bottom: 14px;">
                 <h2 class="slide-title">START YOUR EDUCATOR CHAPTERS.</h2>
                 <p class="slide-subtitle">5 structured chapters + direct updates from the Mind &amp; Manas team.</p>

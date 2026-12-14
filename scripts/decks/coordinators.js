@@ -16,8 +16,8 @@ window.MIND_MANAS_DECKS = window.MIND_MANAS_DECKS || {};
             <div class="slide-inner">
               <div class="slide-header-bar">
                 ${mainLogosPill()}
-                <div class="step-pill" style="background: rgba(255,255,255,0.14); border: 1px solid rgba(184,231,212,0.3);">
-                  <span class="step-num">WEB</span><span>School Coordinator Portal</span>
+                <div class="step-pill" style="background: rgba(255,255,255,0.14); border: 1px solid rgba(184,231,212,0.3); padding: 8px 18px;">
+                  <span>School Coordinator Portal</span>
                 </div>
               </div>
 
